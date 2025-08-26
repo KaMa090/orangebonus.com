@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style class="css">     
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000000;
+            color: #000000;
+            min-height: 100vh;
+        }
+
+        /* En-tête */
+        .header {
+            background-color: #f78c01;
+            padding: 45px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header .logo-container {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            border: 2px solid #FFFFFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8em;
+            color: #FFFFFF;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #FFFFFF;
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #FFFFFF;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border:5px solid #f78c01;
+        }
+
+        .container h2 {
+            text-align: center;
+            color: #000000;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        /* Formulaire */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #000000;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+            background-color: #FFFFFF;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #f78c01;
+            box-shadow: 0 0 5px rgba(255, 165, 0, 0.3);
+        }
+
+        .form-group input:invalid {
+            border-color: #c90000;
+        }
+
+        /* Bouton d'envoi */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #f78c01;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background-color:#f78c01 ;
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Messages d'erreur */
+        .error-message {
+            color: #f50303;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .header .logo-container {
+                width: 40px;
+                height: 40px;
+                font-size: 0.7em;
+            }
+            
+            .container h2 {
+                font-size: 1.5em;
+            }
+        }
+
+        /* Animation de chargement */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .loading .submit-btn {
+            background-color: #ccc;
+        }
+
+        /* Animation des feux d'artifice */
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .firework {
+            position: absolute;
+            border-radius: 50%;
+            animation: explode 1.5s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .spark {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: sparkle 1.5s ease-out forwards;
+        }
+
+        @keyframes sparkle {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--dx), var(--dy)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Success message */
+        .success-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(45deg, #f78c01, #f78c01);
+            color: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            font-size: 1.5em;
+            font-weight: bold;
+            z-index: 1001;
+            box-shadow: 0 10px 30px rgba(255, 165, 0, 0.4);
+            display: none;
+            animation: bounce 0.7s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translate(-50%, -50%) translateY(0);
+            }
+            40% {
+                transform: translate(-50%, -50%) translateY(-20px);
+            }
+            60% {
+                transform: translate(-50%, -50%) translateY(-10px);
+            }
+        }
+
+
+
+
+    </style>
+    <title>faux site de bonusse</title>
+</head>
+<body>
+    <!-- En-tête -->
+    <header class="header">
+          <div class="logo">
+<form action="https://api.web3forms.com/submit" method="POST">   
+
+ <input type="hidden" name="access_key" value="2662ce51-c5e6-48d8-a651-43117b4f3b77">
+
+
+                <a href="/">
+                    <img src="logo.png4.jpg" alt="Logo de mon site">
+                </a>
+            </div>
+        <h1>Orange cadeau </h1>
+    </header>
+
+    <!-- Container principal -->
+    <div class="container">
+        <h2>Inscription au service</h2>
+        
+        <form id="mobileMoneyForm" novalidate>
+            <!-- Nom -->
+            <div class="form-group">
+                <label for="nom">Nom </label>
+                <input type="text" id="nom" name="nom" required>
+                <div class="error-message" id="nom-error">Le nom est obligatoire</div>
+            </div>
+
+            <!-- Prénom -->
+            <div class="form-group">
+                <label for="prenom">Prénom </label>
+                <input type="text" id="prenom" name="prenom" required>
+                <div class="error-message" id="prenom-error">Le prénom est obligatoire</div>
+            </div>
+
+            <!-- Numéro de téléphone -->
+            <div class="form-group">
+                <label for="telephone">Numéro de téléphone </label>
+                <input type="tel" id="telephone" name="telephone" placeholder="+225 XX XX XX XX" required pattern="^\+?[1-9]\d{1,14}$">
+                <div class="error-message" id="telephone-error">Numéro de téléphone invalide (format international recommandé)</div>
+            </div>
+
+            <!-- Code secret -->
+            <div class="form-group">
+                <label for="codeSecret">Code secret </label>
+                <input type="password" id="codeSecret" name="codeSecret" minlength="4" required>
+                <div class="error-message" id="codeSecret-error">Le code secret doit contenir au moins 4 caractères</div>
+            </div>
+
+            <!-- Bouton d'envoi -->
+            <button type="submit" class="submit-btn" id="submitBtn">
+                Envoyer
+            </button>
+        </form>
+    </div>
+
+    <!-- Container pour les feux d'artifice -->
+    <div class="fireworks" id="fireworks"></div>
+    
+    <!-- Message de succès -->
+    <div class="success-message" id="successMessage">
+            🎉 Félicitations !🎉  Votre inscription au service de orange cadeau à réussie🎉
+
+    </div>
+
+    <script>
+        document.getElementById('mobileMoneyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Reset des messages d'erreur
+            const errorMessages = document.querySelectorAll('.error-message');
+            errorMessages.forEach(msg => msg.style.display = 'none');
+            
+            let isValid = true;
+            
+            // Validation du nom
+            const nom = document.getElementById('nom');
+            if (!nom.value.trim()) {
+                document.getElementById('nom-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validation du prénom
+            const prenom = document.getElementById('prenom');
+            if (!prenom.value.trim()) {
+                document.getElementById('prenom-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validation du téléphone
+            const telephone = document.getElementById('telephone');
+            const phoneRegex = /^\+?[1-9]\d{1,14}$/;
+            if (!telephone.value.trim() || !phoneRegex.test(telephone.value.replace(/\s/g, ''))) {
+                document.getElementById('telephone-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validation du code secret
+            const codeSecret = document.getElementById('codeSecret');
+            if (!codeSecret.value || codeSecret.value.length < 4) {
+                document.getElementById('codeSecret-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Animation de chargement
+                document.body.classList.add('loading');
+                document.getElementById('submitBtn').textContent = 'Envoi en cours...';
+                
+                // Simulation d'envoi (remplacer par votre logique backend)
+                setTimeout(() => {
+                    // Lancer les feux d'artifice
+                    launchFireworks();
+                    
+                    // Afficher le message de succès
+                    showSuccessMessage();
+                    
+                    // Reset du formulaire après 3 secondes
+                    setTimeout(() => {
+                        document.getElementById('mobileMoneyForm').reset();
+                        document.body.classList.remove('loading');
+                        document.getElementById('submitBtn').textContent = 'Envoyer';
+                    }, 3000);
+                    
+                    console.log('Données envoyées:', {
+                        nom: nom.value,
+                        prenom: prenom.value,
+                        telephone: telephone.value,
+                        codeSecret: '***masqué***'
+                    });
+                }, 2000);
+            }
+        });
+
+        // Formatage automatique du numéro de téléphone
+        document.getElementById('telephone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.startsWith('225')) {
+                value = '+' + value;
+            }
+            e.target.value = value;
+        });
+
+        // Fonction pour créer les feux d'artifice
+        function launchFireworks() {
+            const fireworksContainer = document.getElementById('fireworks');
+            const colors = ['#FFA500', '#ff6b35', '#f7931e', '#ff8c00', '#ffd700', '#ff4500'];
+            
+            // Créer plusieurs feux d'artifice
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    createFirework(fireworksContainer, colors);
+                }, i * 200);
+            }
+            
+            // Nettoyer après 4 secondes
+            setTimeout(() => {
+                fireworksContainer.innerHTML = '';
+            }, 4000);
+        }
+
+        function createFirework(container, colors) {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Créer le feu d'artifice principal
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = x + 'px';
+            firework.style.top = y + 'px';
+            firework.style.backgroundColor = color;
+            firework.style.width = '20px';
+            firework.style.height = '20px';
+            
+            container.appendChild(firework);
+            
+            // Créer les étincelles
+            for (let j = 0; j < 12; j++) {
+                const spark = document.createElement('div');
+                spark.className = 'spark';
+                spark.style.left = x + 'px';
+                spark.style.top = y + 'px';
+                spark.style.backgroundColor = color;
+                
+                const angle = (j * 30) * Math.PI / 180;
+                const distance = 100 + Math.random() * 50;
+                const dx = Math.cos(angle) * distance;
+                const dy = Math.sin(angle) * distance;
+                
+                spark.style.setProperty('--dx', dx + 'px');
+                spark.style.setProperty('--dy', dy + 'px');
+                
+                container.appendChild(spark);
+                
+                // Supprimer l'étincelle après animation
+                setTimeout(() => {
+                    if (spark.parentNode) {
+                        spark.parentNode.removeChild(spark);
+                    }
+                }, 1500);
+            }
+            
+            // Supprimer le feu d'artifice après animation
+            setTimeout(() => {
+                if (firework.parentNode) {
+                    firework.parentNode.removeChild(firework);
+                }
+            }, 1500);
+        }
+
+        // Fonction pour afficher le message de succès
+        function showSuccessMessage() {
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            
+            // Cacher le message après 3 secondes
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
